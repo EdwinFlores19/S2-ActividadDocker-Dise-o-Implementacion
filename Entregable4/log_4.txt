@@ -1,0 +1,27 @@
+C:\Users\danie\OneDrive\Old Info and Desktop\Desktop\Iriarte_Daniel_Tarea_Docker_K8s\Entregable 4>kubectl apply -f app-service.yaml
+service/mi-app-service created
+
+C:\Users\danie\OneDrive\Old Info and Desktop\Desktop\Iriarte_Daniel_Tarea_Docker_K8s\Entregable 4>kubectl get svc
+NAME             TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)        AGE
+kubernetes       ClusterIP   10.96.0.1       <none>        443/TCP        11m
+mi-app-service   NodePort    10.97.239.195   <none>        80:30080/TCP   5s
+
+C:\Users\danie\OneDrive\Old Info and Desktop\Desktop\Iriarte_Daniel_Tarea_Docker_K8s\Entregable 4>minikube ip
+"minikube" no se reconoce como un comando interno o externo,
+programa o archivo por lotes ejecutable.
+
+C:\Users\danie\OneDrive\Old Info and Desktop\Desktop\Iriarte_Daniel_Tarea_Docker_K8s\Entregable 4>kubectl get svc
+NAME             TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)        AGE
+kubernetes       ClusterIP   10.96.0.1       <none>        443/TCP        11m
+mi-app-service   NodePort    10.97.239.195   <none>        80:30080/TCP   45s
+
+C:\Users\danie\OneDrive\Old Info and Desktop\Desktop\Iriarte_Daniel_Tarea_Docker_K8s\Entregable 4>kubectl scale deployment mi-app-deployment --replicas=3
+deployment.apps/mi-app-deployment scaled
+
+C:\Users\danie\OneDrive\Old Info and Desktop\Desktop\Iriarte_Daniel_Tarea_Docker_K8s\Entregable 4>kubectl get pods
+NAME                                 READY   STATUS              RESTARTS   AGE
+mi-app-deployment-78bb6cf55f-kfjxw   0/1     ContainerCreating   0          4s
+mi-app-deployment-78bb6cf55f-kldn7   0/1     ContainerCreating   0          4s
+mi-app-deployment-78bb6cf55f-s5492   1/1     Running             0          8m41s
+
+Los Services en K8s permiten acceder a los Pods (que son efímeros) de forma estable y uniforme. Al escalar un Deployment, se crean más Pods y el Service reparte el tráfico entre ellos (balanceo básico).

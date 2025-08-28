@@ -1,0 +1,29 @@
+Reflexión del almacenamiento persistente en Kubernetes
+El almacenamiento en los Pods no es persistente.  
+Si un Pod se elimina o se reinicia, todos los datos guardados dentro de su sistema de archivos también se pierden.  
+Kubernetes solo puede moverlos, recrearlos o reemplazarlos en cualquier momento para asegurar la disponibilidad y escalabilidad de la aplicación.
+
+Para solucionar este problema existen los objetos PersistentVolume (PV)** y **PersistentVolumeClaim (PVC).
+Un PersistentVolume es un recurso de almacenamiento en el clúster que puede estar respaldado por discos locales, NFS, o servicios de nube como EBS (AWS), Persistent Disk (GCP), o Azure Disk.
+Un PersistentVolumeClaim es una "solicitud" que hacen los Pods para usar un almacenamiento persistente. El PVC se enlaza con un PV disponible.
+
+Ejemplo
+Un caso típico es una base de datos como MySQL o PostgreSQL.  
+Si no se usara un PV/PVC, cada vez que se reinicie el Pod de la base de datos, todas las tablas y registros se perderían.  
+
+Comandos:
+C:\Users\danie>cd C:\Users\danie\OneDrive\Old Info and Desktop\Desktop\Iriarte_Daniel_Tarea_Docker_K8s\Entregable 4
+
+C:\Users\danie\OneDrive\Old Info and Desktop\Desktop\Iriarte_Daniel_Tarea_Docker_K8s\Entregable 4>kubectl delete -f app-service.yaml
+service "mi-app-service" deleted
+
+C:\Users\danie\OneDrive\Old Info and Desktop\Desktop\Iriarte_Daniel_Tarea_Docker_K8s\Entregable 4>cd C:\Users\danie\OneDrive\Old Info and Desktop\Desktop\Iriarte_Daniel_Tarea_Docker_K8s\Entregable 3
+
+C:\Users\danie\OneDrive\Old Info and Desktop\Desktop\Iriarte_Daniel_Tarea_Docker_K8s\Entregable 3>kubectl delete -f app-deployment.yaml
+deployment.apps "mi-app-deployment" deleted
+
+C:\Users\danie\OneDrive\Old Info and Desktop\Desktop\Iriarte_Daniel_Tarea_Docker_K8s\Entregable 3>kubectl get all
+NAME                 TYPE        CLUSTER-IP   EXTERNAL-IP   PORT(S)   AGE
+service/kubernetes   ClusterIP   10.96.0.1    <none>        443/TCP   21m
+
+C:\Users\danie\OneDrive\Old Info and Desktop\Desktop\Iriarte_Daniel_Tarea_Docker_K8s\Entregable 3>
