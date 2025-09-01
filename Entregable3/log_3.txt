@@ -91,6 +91,14 @@ Events:
 
 C:\Users\danie\OneDrive\Old Info and Desktop\Desktop\Iriarte_Daniel_Tarea_Docker_K8s\Entregable 3>
 
-Pod: unidad más pequeña en Kubernetes, contiene uno o más contenedores.
+Un Pod en Kubernetes es la unidad más pequeña de despliegue. Cada Pod puede contener uno o varios contenedores, los cuales comparten red, almacenamiento y configuraciones. Esto permite que los contenedores dentro de un mismo Pod se comuniquen fácilmente entre sí y trabajen como una unidad. Sin embargo, los Pods son efímeros: si un Pod falla o se elimina, no se recupera automáticamente por sí solo.
 
-Deployment: recurso que gestiona Pods, se asegura de que siempre haya la cantidad deseada y reemplaza Pods caídos automáticamente.
+Para resolver ese problema, Kubernetes utiliza un Deployment. Este recurso permite administrar los Pods de manera declarativa, asegurando que siempre exista la cantidad deseada de réplicas. Si un Pod se cae, el Deployment lo reemplaza de inmediato. Además, el Deployment permite realizar actualizaciones controladas (rolling updates) y reversiones rápidas en caso de errores.
+
+Dentro del Deployment se encuentra el ReplicaSet, que es el encargado directo de mantener el número exacto de Pods en ejecución. El Deployment crea y gestiona el ReplicaSet, y este último crea los Pods necesarios para cumplir con la configuración establecida.
+
+Por último, los contenedores son las aplicaciones reales que se ejecutan dentro de los Pods. Cada contenedor corre a partir de una imagen, como en tu caso nginx:latest. Los Pods actúan como envoltorios que agrupan y aíslan esos contenedores dentro del clúster.
+
+El comando kubectl describe pod <nombre-del-pod> se utiliza para obtener información detallada de un Pod en específico. Al ejecutarlo, se muestran datos como el estado actual del Pod, el nodo en el que se está ejecutando, la imagen del contenedor, los puertos expuestos, las variables de entorno, las condiciones de salud y los eventos que registran todo su ciclo de vida. Este comando es fundamental para diagnosticar errores de despliegue, verificar que las imágenes se descargaron correctamente o entender por qué un Pod no arranca.
+
+En tu caso, al ejecutar kubectl describe pod mi-app-deployment-78bb6cf55f-s5492, se comprobó que el contenedor nginx:latest estaba corriendo correctamente dentro del Pod creado por el Deployment mi-app-deployment. Esto demuestra cómo Kubernetes asegura que la aplicación se ejecute de forma estable y confiable.

@@ -1,0 +1,51 @@
+Microsoft Windows [Versión 10.0.19045.6216]
+(c) Microsoft Corporation. Todos los derechos reservados.
+
+C:\Users\danie>docker network create postgres-net
+755c8cffab8eca38efcbcdef2a57b5b17b529ab8df06d58db9901fb03ba52a0
+
+C:\Users\danie>  postgres:15
+El nombre de archivo, el nombre de directorio o la sintaxis de la etiqueta del volumen no son correctos.
+C:\Users\danie>docker run -d --name postgres-container --network postgres-net -e POSTGRES_USER=admin -e POSTGRES_PASSWORD=admin123 -e POSTGRES_DB=mi_basedatos -p 5432:5432 postgres:15
+Unable to find image 'postgres:15' locally
+15: Pulling from library/postgres
+5c10925b29ff: Pull complete
+04adcb462801: Pull complete
+c6bcc2c9a041: Pull complete
+606bd164980e: Pull complete
+f5dfd246bc6e: Pull complete
+fca2566eba32: Pull complete
+799f859abbbd: Pull complete
+2d9e29180a27: Pull complete
+d903e777080c: Pull complete
+631fe8c6d606: Pull complete
+ac4b721eb66f: Pull complete
+ba7036bb0a60: Pull complete
+77c7671c4414: Pull complete
+Digest: sha256:bc51cf4f1fe02cce7ed2370b20128a9b00b4eb804573a77d2a0d877aaa9c82b1
+Status: Downloaded newer image for postgres:15
+07d65ef7f985f675d484406720c768a3c8da07ebe058bc10e09a4337cb61b0eb
+
+C:\Users\danie>docker run -d --name pgadmin-container --network postgres-net -e PGADMIN_DEFAULT_EMAIL=admin@admin.com -e PGADMIN_DEFAULT_PASSWORD=admin123 -p 8080:80 dpage/pgadmin4
+Unable to find image 'dpage/pgadmin4:latest' locally
+latest: Pulling from dpage/pgadmin4
+846e9250756f: Pull complete
+e173f93c547f: Pull complete
+222ce14124ee: Pull complete
+68b538a508e0: Pull complete
+a44d3a84f88e: Pull complete
+67e89c85a4f2: Pull complete
+0417072d60f6: Pull complete
+552cdb852d31: Pull complete
+244a1dac5d46: Pull complete
+a2a1efb13b5d: Pull complete
+7961eea19a57: Pull complete
+9824c27679d3: Pull complete
+639df5776227: Pull complete
+0625f5ca17b9: Pull complete
+9dff5736bd29: Pull complete
+Digest: sha256:5929bac24d91b5d7219686c8d66a703cd5851a498620bca4f5e4263873b015c0
+Status: Downloaded newer image for dpage/pgadmin4:latest
+22c23dfe2300ce6d74d8436eb98cb9577e01f9e46ed86a4bf3663950d351c821
+
+C:\Users\danie>

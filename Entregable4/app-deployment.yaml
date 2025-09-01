@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mi-app-web-deployment
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: mi-app-web
+  template:
+    metadata:
+      labels:
+        app: mi-app-web
+    spec:
+      containers:
+      - name: mi-app-web-container
+        # ¡LÍNEA CLAVE CORREGIDA!
+        # Le decimos a Kubernetes que use la imagen de TU cuenta de Docker Hub.
+        image: edwinflores19/mi-app-web:v1
+        ports:
+        - containerPort: 5000
